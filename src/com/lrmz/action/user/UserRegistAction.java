@@ -5,6 +5,7 @@ import com.lrmz.dao.DAOException;
 import com.lrmz.dao.DAOFactory;
 import com.lrmz.dao.user.IUserDAO;
 import com.lrmz.entity.User;
+import com.lrmz.util.EncryptionUtil;
 
 public class UserRegistAction extends BaseAction {
 	private User user;
@@ -40,14 +41,17 @@ public class UserRegistAction extends BaseAction {
 			return "fail"; 
 		}
 		
-		IUserDAO dao = DAOFactory.getUserDAO();
-		try {
-			dao.addUser(user);
-		} catch (DAOException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-			return "input";
-		}
-		return "success";
+		// 对密码进行双重加密
+	user.setPassword(EncryptionUtil.doubleEncrypt(user.getPassword()));
+	
+	IUserDAO dao = DAOFactory.getUserDAO();
+	try {
+		dao.addUser(user);
+	} catch (DAOException e) {
+		// TODO Auto-generated catch block
+		e.printStackTrace();
+		return "input";
+	}
+	return "success";
 	}
 }

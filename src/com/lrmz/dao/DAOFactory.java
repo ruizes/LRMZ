@@ -12,6 +12,8 @@ import com.lrmz.dao.goods.GoodsDAOImpl;
 import com.lrmz.dao.goods.IGoodsDAO;
 import com.lrmz.dao.order.IOrderDAO;
 import com.lrmz.dao.order.OrderDAOImpl;
+import com.lrmz.dao.seckill.ISeckillDAO;
+import com.lrmz.dao.seckill.SeckillDAOImpl;
 import com.lrmz.dao.user.IUserDAO;
 import com.lrmz.dao.user.UserDAOImpl;
 
@@ -21,8 +23,9 @@ public class DAOFactory {
 	private static ICartDAO cartDAO = new CartDAOImpl();
 	private static IAdminDAO adminDAO = new AdminDAOImpl();
 	private static ICollectionDAO collectionDAO = new CollectionDAOImpl();
-	private static IEvaluateDAO evaluateDAO = new EvaluateDAOImpl();
-	private static IOrderDAO orderDAO = new OrderDAOImpl();
+private static IEvaluateDAO evaluateDAO = new EvaluateDAOImpl();
+private static IOrderDAO orderDAO = new OrderDAOImpl();
+private static ISeckillDAO seckillDAO = new SeckillDAOImpl();
 	
 	public static IAdminDAO getAdminDAO() {
 		return adminDAO;
@@ -73,12 +76,20 @@ public class DAOFactory {
 	}
 
 	public static IOrderDAO getOrderDAO() {
-		return orderDAO;
-	}
+	return orderDAO;
+}
 
-	public static void setOrderDAO(IOrderDAO orderDAO) {
-		DAOFactory.orderDAO = orderDAO;
-	}
+public static void setOrderDAO(IOrderDAO orderDAO) {
+	DAOFactory.orderDAO = orderDAO;
+}
+
+public static ISeckillDAO getSeckillDAO() {
+	return seckillDAO;
+}
+
+public static void setSeckillDAO(ISeckillDAO seckillDAO) {
+	DAOFactory.seckillDAO = seckillDAO;
+}
 	
 	
 }

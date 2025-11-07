@@ -9,6 +9,7 @@ import com.lrmz.entity.User;
 import com.lrmz.dao.goods.IGoodsDAO;
 import com.lrmz.entity.Goods;
 import java.util.List;
+import com.lrmz.util.EncryptionUtil;
 
 public class UserLoginAction extends BaseAction {
 	/**
@@ -77,24 +78,24 @@ public class UserLoginAction extends BaseAction {
 		}
 
 		User user = null;
-		user = dao1.findByName(username);
-		// System.out.println(username);
-		// System.out.println(passwd);
-		if (null == user) {
-			// 没有查到该用户,失败
-			setMessage("账号不存在，请重新输入");
-			return "fail";
-		} else if (!user.getPassword().equals(passwd)) {
-			// 查到用户，密码不对，失败
-			setMessage("密码不正确，请重新输入");
-			return "fail";
-		} else {
-			// 成功,将用户信息记录到session
-			session.put("user", user);
-			System.out.println(user);
-			setMessage("success");
-			return "ok";
-		}
+	user = dao1.findByName(username);
+	// System.out.println(username);
+	// System.out.println(passwd);
+	if (null == user) {
+		// 没有查到该用户,失败
+		setMessage("账号不存在，请重新输入");
+		return "fail";
+	} else if (!EncryptionUtil.doubleVerify(passwd, user.getPassword())) {
+		// 查到用户，密码不对，失败
+		setMessage("密码不正确，请重新输入");
+		return "fail";
+	} else {
+		// 成功,将用户信息记录到session
+		session.put("user", user);
+		System.out.println(user);
+		setMessage("success");
+		return "ok";
+	}
 	}
 
 	private String goodsName;

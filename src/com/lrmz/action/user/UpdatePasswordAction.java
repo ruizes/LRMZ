@@ -4,6 +4,7 @@ import com.lrmz.dao.DAOException;
 import com.lrmz.dao.DAOFactory;
 import com.lrmz.dao.user.IUserDAO;
 import com.lrmz.entity.User;
+import com.lrmz.util.EncryptionUtil;
 
 public class UpdatePasswordAction {
 	private String email;
@@ -25,12 +26,13 @@ public class UpdatePasswordAction {
 	public String execute(){
 		IUserDAO dao = DAOFactory.getUserDAO();
 		try {
-			User user = new User();
-			user.setEmail(email);
-			user.setPassword(password);
-			dao.updatePasswd(user);
-			System.out.println(user);	
-		} catch (DAOException e) {
+		User user = new User();
+		user.setEmail(email);
+		// 对密码进行双重加密
+		user.setPassword(EncryptionUtil.doubleEncrypt(password));
+		dao.updatePasswd(user);
+		System.out.println(user);	
+	} catch (DAOException e) {
 			e.printStackTrace();
 			return "error";
 		}
